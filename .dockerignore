@@ -1,0 +1,23 @@
+# Secrets & local state — never bake into the image
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# Git
+.git
+.gitignore
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Docs/artifacts not needed at runtime
+PLAN.md
+*.pdf

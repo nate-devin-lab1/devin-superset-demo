@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why Devin — Differentiators</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #eaeef2;
+    color: #1f2328;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 16:9 canvas */
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(31,35,40,0.16);
+    overflow: hidden;
+    padding: 52px 68px 40px;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 8px;
+    background: linear-gradient(90deg, #0969da 0%, #54aeff 100%);
+  }
+
+  /* Header */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #0969da;
+    margin-bottom: 10px;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #0969da; }
+
+  h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  h1 .hl { color: #0969da; }
+
+  .lede {
+    font-size: 16px;
+    color: #57606a;
+    margin-bottom: 26px;
+    line-height: 1.4;
+  }
+
+  /* 2×2 card grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .card {
+    border: 1.5px solid #d0d7de;
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  /* Per-card accent colours */
+  .card-1 { border-left: 4px solid #0969da; background: #f6f8fa; }
+  .card-2 { border-left: 4px solid #8250df; background: #fbf8ff; }
+  .card-3 { border-left: 4px solid #1a7f37; background: #f2fbf5; }
+  .card-4 { border-left: 4px solid #bf8700; background: #fffbe6; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex: 0 0 32px;
+  }
+  .card-1 .badge { background: #dbeafe; }
+  .card-2 .badge { background: #ede9fe; }
+  .card-3 .badge { background: #dcfce7; }
+  .card-4 .badge { background: #fef3c7; }
+
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #1f2328;
+    line-height: 1.25;
+  }
+
+  .card-body {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #424a53;
+    flex: 1;
+  }
+  .card-body strong { color: #1f2328; font-weight: 600; }
+
+  /* Stat callout inside a card */
+  .stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #8250df;
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    width: fit-content;
+    margin-top: 2px;
+  }
+  .stat .stat-num { font-size: 18px; font-weight: 800; }
+
+  /* Live status pill */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    width: fit-content;
+  }
+  .pill-blue  { background: #dbeafe; color: #0550ae; }
+  .pill-purple{ background: #ede9fe; color: #6e40c9; }
+  .pill-green { background: #dcfce7; color: #1a7f37; }
+  .pill-yellow{ background: #fef3c7; color: #7d4e00; }
+
+  /* Animated status dot — single blink */
+  @keyframes blink1 {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.25; transform: scale(0.7); }
+  }
+  /* Double blink */
+  @keyframes blink2 {
+    0%, 18%, 100% { opacity: 1; transform: scale(1); }
+    9%            { opacity: 0.15; transform: scale(0.6); }
+    27%           { opacity: 0.15; transform: scale(0.6); }
+    36%           { opacity: 1; transform: scale(1); }
+  }
+  /* Neural pulse — quick triple */
+  @keyframes neural {
+    0%, 100%  { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(191,135,0,0.5); }
+    15%       { opacity: 0.2; transform: scale(0.6); box-shadow: 0 0 0 0 rgba(191,135,0,0); }
+    30%       { opacity: 1; transform: scale(1); box-shadow: 0 0 0 6px rgba(191,135,0,0.2); }
+    45%       { opacity: 0.2; transform: scale(0.6); box-shadow: 0 0 0 0 rgba(191,135,0,0); }
+    60%       { opacity: 1; transform: scale(1); box-shadow: 0 0 0 6px rgba(191,135,0,0.1); }
+    75%       { opacity: 0.2; transform: scale(0.6); box-shadow: 0 0 0 0 rgba(191,135,0,0); }
+    88%       { opacity: 1; transform: scale(1); }
+  }
+
+  .blink1-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #0969da;
+    animation: blink1 2.4s ease-in-out infinite;
+    flex: 0 0 8px;
+  }
+  .blink2-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #8250df;
+    animation: blink2 3s ease-in-out infinite;
+    flex: 0 0 8px;
+  }
+  .neural-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #bf8700;
+    animation: neural 3.6s ease-in-out infinite;
+    flex: 0 0 8px;
+  }
+
+  /* Bottom thesis bar */
+  .thesis {
+    margin-top: 14px;
+    background: #0969da;
+    color: #fff;
+    border-radius: 10px;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .thesis .accent { color: #cfe3ff; }
+  .thesis-icon { font-size: 20px; flex: 0 0 auto; }
+
+  footer {
+    position: absolute;
+    bottom: 18px; right: 28px;
+    font-size: 11.5px; color: #8c959f;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="eyebrow"><span class="dot"></span> Why Devin · Key Differentiators</div>
+
+  <h1>Not a copilot. An <span class="hl">autonomous engineer</span>.</h1>
+  <p class="lede">Four capabilities that separate Devin from AI pair-programming tools.</p>
+
+  <div class="grid">
+
+    <!-- 1: Autonomy -->
+    <div class="card card-1">
+      <div class="card-header">
+        <div class="badge">🧠</div>
+        <div class="card-title">Delegated autonomy — not a pair programmer</div>
+        <span class="pill pill-blue"><span class="blink1-dot"></span> Active</span>
+      </div>
+      <p class="card-body">
+        Cursor and Claude Code keep you <strong>continuously in the loop</strong>. Devin is built to let you
+        <strong>step away</strong>. It plans, implements, tests, debugs, and opens a PR — then
+        waits for your review at a meaningful checkpoint. That's the philosophical fork.
+      </p>
+    </div>
+
+    <!-- 2: Multi-day parallel -->
+    <div class="card card-2">
+      <div class="card-header">
+        <div class="badge">⚡</div>
+        <div class="card-title">Multi-day, parallel task execution at fleet scale</div>
+        <span class="pill pill-purple"><span class="blink2-dot"></span> Running</span>
+      </div>
+      <p class="card-body">
+        Devin can run for hours, spawn sub-agents for parallel subtasks, and build tools for its own use.
+        <strong>Nubank deployed a Devin fleet to migrate 6 million lines of code</strong>, achieving
+        8–12× engineering efficiency gains. Fleet-scale parallelism on well-defined work is the headline proof point.
+      </p>
+      <div class="stat"><span class="stat-num">8–12×</span> efficiency gain · Nubank migration</div>
+    </div>
+
+    <!-- 3: Workflow-native -->
+    <div class="card card-3">
+      <div class="card-header">
+        <div class="badge">🔗</div>
+        <div class="card-title">Workflow-native integration — assign from where work lives</div>
+        <span class="pill pill-green"><span class="blink1-dot" style="background:#1a7f37"></span> Connected</span>
+      </div>
+      <p class="card-body">
+        Devin integrates with <strong>Slack, Linear, GitHub, and Jira</strong> so you assign tickets
+        directly from your existing workflow — no editor to sit in, no context switch. Work originates
+        in the tool your team already uses; Devin picks it up from there.
+      </p>
+    </div>
+
+    <!-- 4: Enterprise security -->
+    <div class="card card-4">
+      <div class="card-header">
+        <div class="badge">🔒</div>
+        <div class="card-title">Enterprise security — VPC-isolated, zero training on your code</div>
+        <span class="pill pill-yellow"><span class="neural-dot"></span> Secured</span>
+      </div>
+      <p class="card-body">
+        Devin Enterprise offers <strong>VPC deployment</strong> so your code and data never leave
+        your controlled environment. Customer code is <strong>never used for model training</strong>.
+        Admins can enforce MCP server allowlists and pin specific Devin builds — essential for
+        regulated and classified environments.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="thesis">
+    <span class="thesis-icon">💡</span>
+    Devin is the only AI coding agent built for <span class="accent">unattended execution at scale</span>
+    — the right model for <span class="accent">O&amp;M remediation</span> where volume and autonomy matter more than real-time co-piloting.
+  </div>
+
+  <footer>Devin Superset Automation · Why Devin</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Problem Framing — Devin for O&M</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #eaeef2;
+    color: #1f2328;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 16:9 slide canvas */
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(31,35,40,0.16);
+    overflow: hidden;
+    padding: 64px 72px;
+    display: flex;
+    flex-direction: column;
+  }
+  /* accent bar */
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 8px;
+    background: linear-gradient(90deg, #0969da 0%, #54aeff 100%);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #0969da;
+    margin-bottom: 18px;
+  }
+  .eyebrow .dot { width: 9px; height: 9px; border-radius: 50%; background: #0969da; }
+
+  h1 {
+    font-size: 44px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    max-width: 1000px;
+    margin-bottom: 18px;
+  }
+  h1 .hl { color: #0969da; }
+  .lede {
+    font-size: 19px;
+    line-height: 1.5;
+    color: #424a53;
+    max-width: 940px;
+    margin-bottom: 34px;
+  }
+
+  /* before / after split */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 24px;
+    flex: 1;
+  }
+  .panel {
+    border-radius: 12px;
+    padding: 26px 28px;
+    border: 1px solid #d0d7de;
+  }
+  .panel.today {
+    background: #fff8f7;
+    border-color: #ffcecb;
+  }
+  .panel.future {
+    background: #f2fbf5;
+    border-color: #b4e6c4;
+  }
+  .panel h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .panel.today h2 { color: #cf222e; }
+  .panel.future h2 { color: #1a7f37; }
+
+  .panel ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .panel li { display: flex; gap: 11px; font-size: 16.5px; line-height: 1.4; color: #1f2328; }
+  .ico {
+    flex: 0 0 22px; width: 22px; height: 22px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; margin-top: 1px;
+  }
+  .today .ico { background: #ffebe9; color: #cf222e; }
+  .future .ico { background: #dafbe1; color: #1a7f37; }
+
+  .arrow {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; color: #0969da; font-weight: 800;
+  }
+
+  .thesis {
+    margin-top: 30px;
+    background: #0969da;
+    color: #fff;
+    border-radius: 12px;
+    padding: 22px 28px;
+    font-size: 20px;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+  .thesis .accent { color: #cfe3ff; }
+
+  footer {
+    position: absolute;
+    bottom: 22px; right: 32px;
+    font-size: 12px; color: #8c959f;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="eyebrow"><span class="dot"></span> The Problem · Government O&amp;M Software</div>
+
+    <h1>Maintenance toil is crowding out the <span class="hl">mission</span>.</h1>
+
+    <p class="lede">
+      Engineers on Operations &amp; Maintenance contracts spend a significant share of their time
+      addressing bugs, vulnerabilities, and dependency issues — instead of shipping the new
+      features that support evolving mission requirements.
+    </p>
+
+    <div class="split">
+      <div class="panel today">
+        <h2>Today — engineering time lost to toil</h2>
+        <ul>
+          <li><span class="ico">!</span> Backlogs of security findings, dependency upgrades, and code-quality fixes</li>
+          <li><span class="ico">!</span> Senior engineers context-switching onto low-leverage maintenance</li>
+          <li><span class="ico">!</span> Mission features delayed; O&amp;M labor costs accumulate</li>
+        </ul>
+      </div>
+
+      <div class="arrow">&rarr;</div>
+
+      <div class="panel future">
+        <h2>With Devin — agentic remediation</h2>
+        <ul>
+          <li><span class="ico">&check;</span> An autonomous agent triages and fixes issues end-to-end, opening PRs</li>
+          <li><span class="ico">&check;</span> Guardrails cap spend and route hard cases back to humans</li>
+          <li><span class="ico">&check;</span> Engineers refocus on new mission capabilities</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="thesis">
+      This demo shows how Devin's agentic software-development environment
+      <span class="accent">reduces O&amp;M cost</span> while
+      <span class="accent">improving development velocity</span> — turning a labeled issue into a reviewed pull request, autonomously.
+    </div>
+
+    <footer>Devin Superset Automation · Problem Framing</footer>
+  </div>
+</body>
+</html>
